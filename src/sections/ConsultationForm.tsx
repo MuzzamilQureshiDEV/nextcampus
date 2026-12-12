@@ -185,6 +185,15 @@ export function ConsultationForm() {
     if (el) animateFn(el, { opacity: [0, 1], transform: [`translateX(${from}px)`, "translateX(0)"] }, { duration: 0.25, ease: [0.16, 1, 0.3, 1] });
   };
 
+  // Bring the top of the card (title + progress) into view below the fixed navbar when the step changes.
+  const scrollFormToTop = () => {
+    const card = document.getElementById("consultation");
+    if (!card) return;
+    const navOffset = 84;
+    const top = card.getBoundingClientRect().top + window.scrollY - navOffset;
+    window.scrollTo({ top: Math.max(top, 0), behavior: scrollBehavior() });
+  };
+
   const goNext = async () => {
     const ok = await trigger(["name", "phone"], { shouldFocus: true });
     if (!ok) {
@@ -194,6 +203,7 @@ export function ConsultationForm() {
     setStep(2);
     requestAnimationFrame(() => {
       slideIn(2);
+      scrollFormToTop();
       document.getElementById("cf-city")?.focus({ preventScroll: true });
     });
   };
@@ -202,6 +212,7 @@ export function ConsultationForm() {
     setStep(1);
     requestAnimationFrame(() => {
       slideIn(1);
+      scrollFormToTop();
       document.getElementById("cf-name")?.focus({ preventScroll: true });
     });
   };
