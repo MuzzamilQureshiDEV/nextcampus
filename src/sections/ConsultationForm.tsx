@@ -228,7 +228,8 @@ export function ConsultationForm() {
       });
       setStatus("success");
       track("generate_lead", { program_level: data.level, city: data.city });
-    } catch {
+    } catch (err) {
+      console.error("[NextCampus] Could not send the consultation form:", err);
       setStatus("error");
     }
   };
@@ -527,9 +528,15 @@ export function ConsultationForm() {
             {status === "error" && "Sorry, we couldn't send your details."}
           </p>
           {status === "error" && (
-            <p className="text-sm font-medium text-red-700">
-              We couldn't send your details. Please try again, or send them on WhatsApp below.
-            </p>
+            <div role="alert" className="rounded-2xl border border-red-200 bg-red-50 p-4">
+              <p className="text-sm font-medium text-red-800">
+                Sorry, we couldn't send your details just now. Your answers are saved here, so send them to us on
+                WhatsApp in one tap:
+              </p>
+              <PressButton variant="outline" size="lg" className="mt-3 w-full !border-[#128C4B]/30" onClick={sendOnWhatsApp}>
+                <WhatsAppIcon className="h-5 w-5 text-[#128C4B]" /> Send my details on WhatsApp
+              </PressButton>
+            </div>
           )}
           {done && (
             <p className="text-sm font-bold text-teal-dark">Thank you! A NextCampus advisor will message you on WhatsApp.</p>
