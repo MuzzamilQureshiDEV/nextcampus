@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("/fonts/plus-jakarta-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* Brand */
+  --color-navy: #0b2545;
+  --color-navy-2: #13315c;
+  --color-teal: #0e8c8c; /* icons, borders, large text on light */
+  --color-teal-dark: #0b7373; /* small text on light (5.5:1 on white) */
+  --color-teal-light: #3fd1c4; /* on navy */
+  --color-yellow: #f5b700;
+  --color-mist: #c9d6e8;
+  --color-ink: #4a5568;
+  --color-surface: #f6f8fb;
+  --color-whatsapp: #25d366;
+
+  --shadow-soft: 0 1px 2px rgb(11 37 69 / 0.04), 0 10px 30px -12px rgb(11 37 69 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(11 37 69 / 0.06), 0 24px 48px -16px rgb(11 37 69 / 0.3);
+  --shadow-cta: 0 8px 20px -8px rgb(245 183 0 / 0.65);
+
+  --animate-marquee: marquee 40s linear infinite;
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    font-weight: 500;
+  }
+  button,
+  [role="button"],
+  a {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-teal);
+    outline-offset: 2px;
+  }
+  .dark-surface :focus-visible {
+    outline-color: var(--color-teal-light);
+  }
+  .on-yellow :focus-visible {
+    outline-color: var(--color-navy);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 0.75rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  border-radius: 9999px;
+  background: var(--color-yellow);
+  color: var(--color-navy);
+  font-weight: 700;
+  padding: 0.75rem 1.25rem;
+}
+.skip-link:focus {
+  transform: none;
+}
