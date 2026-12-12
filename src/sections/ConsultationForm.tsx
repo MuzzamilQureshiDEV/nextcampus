@@ -270,7 +270,13 @@ export function ConsultationForm() {
   });
 
   const submitLabel = {
-    idle: "Get my free consultation",
+    // Shorter on narrow phones, where the button shares the row with the Back button.
+    idle: (
+      <>
+        <span className="min-[440px]:hidden">Send my details</span>
+        <span className="hidden min-[440px]:inline">Get my free consultation</span>
+      </>
+    ),
     loading: "Sending…",
     success: "We'll WhatsApp you soon!",
     error: "Try again",
@@ -506,7 +512,7 @@ export function ConsultationForm() {
               type={done ? "button" : "submit"}
               variant={done ? "teal" : "primary"}
               size="lg"
-              className="flex-1"
+              className="min-w-0 flex-1"
               disabled={status === "loading"}
               aria-disabled={done || undefined}
             >

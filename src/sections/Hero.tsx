@@ -23,7 +23,7 @@ export function Hero() {
         <div className="absolute inset-0 bg-[linear-gradient(rgb(255_255_255/0.04)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.04)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_at_30%_40%,#000_20%,transparent_70%)] bg-[size:56px_56px]" />
       </div>
 
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pt-28 pb-14 sm:px-6 sm:pt-32 lg:min-h-[min(100svh,860px)] lg:grid-cols-[1fr_minmax(0,31rem)] lg:gap-14 lg:px-8 lg:pt-28 lg:pb-16 xl:gap-20">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 pt-28 pb-14 sm:px-6 sm:pt-32 lg:min-h-[min(100svh,860px)] lg:grid-cols-[1fr_minmax(0,31rem)] lg:gap-14 lg:px-8 lg:pt-28 lg:pb-16 xl:gap-20">
         {/* Copy */}
         <div>
           <a
@@ -83,7 +83,7 @@ export function Hero() {
         </div>
 
         {/* Form */}
-        <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
+        <div className="relative mx-auto w-full max-w-xl min-w-0 lg:max-w-none">
           <div
             aria-hidden="true"
             className="absolute -inset-3 -z-10 rounded-[2.25rem] bg-gradient-to-br from-teal-light/30 via-white/5 to-yellow/20 blur-xl"
