@@ -9,7 +9,7 @@ import { prefill } from "../lib/prefill";
 
 function UniLogo({ u }: { u: University }) {
   return u.logo ? (
-    <img src={u.logo} alt="" width={56} height={56} loading="lazy" decoding="async" className="h-14 w-14 rounded-2xl object-contain" />
+    <img src={u.logo} alt="" width={64} height={64} loading="lazy" decoding="async" className="h-16 w-16 shrink-0 rounded-2xl object-cover" />
   ) : (
     <span className="grid h-14 w-14 place-items-center rounded-2xl bg-navy/5 text-navy" aria-hidden="true">
       <GraduationCap className="h-6 w-6" />
