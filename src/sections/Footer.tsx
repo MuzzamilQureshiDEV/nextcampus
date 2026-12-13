@@ -32,7 +32,7 @@ export default function Footer({ onHome = true }: { onHome?: boolean }) {
         <nav aria-label="Footer">
           <h2 className="text-sm font-extrabold tracking-[0.14em] text-white uppercase">Quick links</h2>
           <ul className="mt-4 space-y-1">
-            {[{ id: "consultation", label: "Free Consultation" } as (typeof NAV)[number], { id: "programs", label: "Programs" }, ...NAV].map((l) => (
+            {[{ id: "consultation", label: "Consultation" } as (typeof NAV)[number], { id: "programs", label: "Programs" }, ...NAV].map((l) => (
               <li key={l.id}>
                 <a href={l.href ?? `${prefix}#${l.id}`} className="inline-flex min-h-10 items-center transition-colors hover:text-white">
                   {l.label}

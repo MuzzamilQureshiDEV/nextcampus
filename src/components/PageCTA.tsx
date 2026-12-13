@@ -18,11 +18,11 @@ export function PageCTA({ id, location }: { id: string; location: string }) {
           <h2 id={id} className="text-3xl font-extrabold tracking-tight text-navy text-balance sm:text-4xl">
             Ready to plan your studies in Malaysia?
           </h2>
-          <p className="mt-3 text-lg text-navy/85">Book a free consultation and get a clear plan for your next step.</p>
+          <p className="mt-3 text-lg text-navy/85">Book a consultation and get a clear plan for your next step.</p>
         </div>
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
           <PressButton href="/#consultation" variant="navy" size="lg">
-            Free consultation <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            Book a consultation <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </PressButton>
           <PressButton
             href={waLink()}

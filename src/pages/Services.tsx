@@ -85,7 +85,7 @@ export default function Services() {
               From first call to first class
             </h2>
             <p className="mt-5 text-lg leading-relaxed">
-              Here's how it works with {site.name}. The consultation is free, and we stay with you until you've
+              Here's how it works with {site.name}. We stay with you until you've
               settled in.
             </p>
           </m.div>

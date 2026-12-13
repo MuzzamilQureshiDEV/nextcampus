@@ -11,7 +11,7 @@ export default function FinalCTA() {
       <m.div {...fadeUp} className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
         <div className="max-w-2xl">
           <h2 id="cta-title" className="text-3xl font-extrabold tracking-tight text-navy text-balance sm:text-4xl">
-            Free consultation. Talk to us today.
+            Book a consultation. Talk to us today.
           </h2>
           <p className="mt-3 text-lg text-navy/85">
             Tell us your grades and goals. We'll show you where you can study in Malaysia.

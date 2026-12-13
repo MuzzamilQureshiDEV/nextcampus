@@ -7,7 +7,7 @@ export const site = {
   url: import.meta.env.VITE_SITE_URL || "https://www.example.com",
   whatsappNumber: "[YOUR WHATSAPP NUMBER]",
   whatsappDisplay: "[YOUR WHATSAPP NUMBER]",
-  whatsappGreeting: "Hi NextCampus! I'd like a free consultation about studying in Malaysia.",
+  whatsappGreeting: "Hi NextCampus! I'd like a consultation about studying in Malaysia.",
   email: "[YOUR EMAIL]",
   /** Consultation-form submissions are emailed here (see src/lib/submit.ts). */
   leadEmail: "info@websaura.com",

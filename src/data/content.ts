@@ -40,7 +40,7 @@ export const whyMalaysia: Card[] = [
 export const services: Card[] = [
   {
     icon: MessagesSquare,
-    title: "Free profile assessment",
+    title: "Profile assessment",
     text: "We review your grades, budget and goals, then tell you honestly where you can get in.",
   },
   {
@@ -72,7 +72,7 @@ export const services: Card[] = [
 
 export const steps = [
   {
-    title: "Free consultation",
+    title: "Consultation",
     text: "Tell us about your grades, budget and goals. We suggest universities and programs that fit.",
   },
   {
@@ -119,7 +119,7 @@ export const faqs = [
   },
   {
     q: "How much does it cost in total?",
-    a: "It depends on the university, program and city. Your main costs are tuition fees, visa processing (EMGS) fees, accommodation, living expenses and air travel. During your free consultation we give you a clear cost breakdown for each university on your shortlist.",
+    a: "It depends on the university, program and city. Your main costs are tuition fees, visa processing (EMGS) fees, accommodation, living expenses and air travel. During your consultation we give you a clear cost breakdown for each university on your shortlist.",
   },
   {
     q: "How long does the student visa take?",

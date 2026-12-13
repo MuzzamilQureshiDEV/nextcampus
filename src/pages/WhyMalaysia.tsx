@@ -240,7 +240,7 @@ function IntakeCalendar() {
         href="/#consultation"
         className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 self-start rounded-full bg-yellow px-6 font-bold text-navy shadow-cta transition-transform hover:-translate-y-0.5 active:scale-[0.97] lg:mt-auto"
       >
-        Check my intake for free <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        Check my intake <ArrowRight className="h-4 w-4" aria-hidden="true" />
       </a>
     </m.div>
   );

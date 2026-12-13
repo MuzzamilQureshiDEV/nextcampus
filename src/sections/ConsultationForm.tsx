@@ -261,7 +261,7 @@ export function ConsultationForm() {
 
   const sendOnWhatsApp = () => {
     const v = getValues();
-    const lines = ["Hi NextCampus! I'd like a free consultation about studying in Malaysia.", ""];
+    const lines = ["Hi NextCampus! I'd like a consultation about studying in Malaysia.", ""];
     const add = (k: string, val?: string) => val && val.trim() && lines.push(`${k}: ${val.trim()}`);
     add("Name", v.name);
     add("WhatsApp", v.phone);
@@ -285,7 +285,7 @@ export function ConsultationForm() {
     idle: (
       <>
         <span className="min-[440px]:hidden">Send my details</span>
-        <span className="hidden min-[440px]:inline">Get my free consultation</span>
+        <span className="hidden min-[440px]:inline">Get my consultation</span>
       </>
     ),
     loading: "Sending…",
@@ -302,11 +302,7 @@ export function ConsultationForm() {
     >
       <div className="mb-4">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="text-xl font-extrabold text-navy">Get your free consultation</h2>
-          <span className="hidden shrink-0 items-center gap-1.5 rounded-full bg-teal/10 px-2.5 py-1 text-xs font-bold text-teal-dark sm:inline-flex">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-teal" aria-hidden="true" />
-            100% free
-          </span>
+          <h2 className="text-xl font-extrabold text-navy">Get your consultation</h2>
         </div>
         <p className="mt-1 text-sm">Tell us a little about you and we'll reply on WhatsApp.</p>
         {aboutUni && (

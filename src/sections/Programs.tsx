@@ -78,7 +78,7 @@ export default function Programs() {
             </div>
           </div>
           <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-navy/8 pt-6 sm:flex-row sm:items-center">
-            <p className="text-sm">Requirements vary by university. We confirm yours in a free consultation.</p>
+            <p className="text-sm">Requirements vary by university. We confirm yours in a consultation.</p>
             <PressButton href="#consultation" variant="navy">
               Check my eligibility <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </PressButton>

@@ -2,7 +2,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { stats } from "../data/stats";
 import { ConsultationForm } from "./ConsultationForm";
 
-const ticks = ["Free consultation", "Offer letter support", "EMGS visa guidance"];
+const ticks = ["Expert consultation", "Offer letter support", "EMGS visa guidance"];
 
 // Students, universities and years. Static numbers so the prerendered HTML is final on first paint.
 const trust = stats.filter((s) => !s.label.toLowerCase().includes("visa"));

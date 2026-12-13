@@ -137,7 +137,7 @@ export function Navbar({ onHome, path = "/" }: { onHome: boolean; path?: string 
 
         <div className="flex items-center gap-2">
           <span className="hidden sm:block">
-            <PressButton href={`${prefix}#consultation`}>Free Consultation</PressButton>
+            <PressButton href={`${prefix}#consultation`}>Book Consultation</PressButton>
           </span>
           <button
             ref={toggleRef}
@@ -182,7 +182,7 @@ export function Navbar({ onHome, path = "/" }: { onHome: boolean; path?: string 
               </ul>
               <div className="mt-2 grid gap-2 border-t border-navy/5 p-1 pt-3">
                 <PressButton href={`${prefix}#consultation`} size="lg" onClick={() => setOpen(false)}>
-                  Free Consultation
+                  Book Consultation
                 </PressButton>
                 <PressButton
                   href={waLink()}

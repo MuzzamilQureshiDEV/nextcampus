@@ -28,7 +28,7 @@ export const aboutSections = [
     title: "Strong partnerships with Malaysian universities",
     paragraphs: [
       "We work directly with universities across Malaysia, so we know their programs, entry requirements, fees and intakes first-hand. That means the advice you get is current and specific to your profile, not generic.",
-      "Our consultation is free. We help you choose the right university and program, prepare and submit a complete application, and stay on it until your offer letter arrives. After that, we guide you through the EMGS student visa process step by step.",
+      "We help you choose the right university and program, prepare and submit a complete application, and stay on it until your offer letter arrives. After that, we guide you through the EMGS student visa process step by step.",
     ],
   },
   {
