@@ -120,6 +120,8 @@ function ReasonTile({ r, i }: { r: Reason; i: number }) {
 
 /* ---------- Budget calculator ---------- */
 
+const fmt = (n: number) => n.toLocaleString("en-US");
+
 function AnimatedNumber({ value }: { value: number }) {
   const ref = useRef<HTMLSpanElement>(null);
   const prev = useRef(value);
@@ -127,7 +129,7 @@ function AnimatedNumber({ value }: { value: number }) {
     const el = ref.current;
     if (!el || prev.current === value) return;
     if (prefersReducedMotion()) {
-      el.textContent = String(value);
+      el.textContent = fmt(value);
       prev.current = value;
       return;
     }
@@ -136,7 +138,7 @@ function AnimatedNumber({ value }: { value: number }) {
       duration: 600,
       ease: [0.16, 1, 0.3, 1],
       onUpdate: (v) => {
-        el.textContent = String(Math.round(v));
+        el.textContent = fmt(Math.round(v));
       },
     });
     prev.current = value;
@@ -144,7 +146,7 @@ function AnimatedNumber({ value }: { value: number }) {
   }, [value]);
   return (
     <span ref={ref} className="tabular-nums">
-      {value}
+      {fmt(value)}
     </span>
   );
 }
@@ -185,7 +187,7 @@ function BudgetCalculator() {
                 {c.label} <span className="text-sm font-medium text-ink">· {c.note}</span>
               </span>
               <span className="shrink-0 font-extrabold text-navy">
-                $<AnimatedNumber value={pick(c)} />
+                RM <AnimatedNumber value={pick(c)} />
               </span>
             </div>
             <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-surface">
@@ -203,12 +205,12 @@ function BudgetCalculator() {
       <div className="mt-8 flex flex-col gap-1 rounded-2xl bg-navy p-5 text-white sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <span className="text-mist">Estimated monthly living cost</span>
         <span className="text-3xl font-extrabold sm:text-4xl" aria-live="polite">
-          ~$<AnimatedNumber value={total} />
+          ~RM <AnimatedNumber value={total} />
           <span className="text-base font-bold text-mist"> / month</span>
         </span>
       </div>
       <p className="mt-3 text-sm">
-        Rough estimates in USD, not including tuition. Prices vary by city. We'll give you a detailed breakdown for your
+        Rough estimates in RM (Malaysian Ringgit), not including tuition. Prices vary by city. We'll give you a detailed breakdown for your
         university.
       </p>
     </m.div>
@@ -395,7 +397,7 @@ export default function WhyMalaysia() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-3 text-xs">Approximate prices in USD.</p>
+              <p className="mt-3 text-xs">Approximate prices in RM (Malaysian Ringgit).</p>
             </div>
           </m.div>
           <BudgetCalculator />

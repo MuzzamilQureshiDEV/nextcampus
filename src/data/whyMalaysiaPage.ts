@@ -90,23 +90,23 @@ export const reasons: Reason[] = [
   },
 ];
 
-// TODO: confirm these estimates (USD per month) before going live. Prices vary by city and change over time.
+// Estimates in RM per month. "Comfortable" is 2.5x the student budget. Prices vary by city and change over time.
 export type CostItem = { label: string; min: number; max: number; note: string };
 export const monthlyCosts: CostItem[] = [
-  { label: "Room rent", min: 150, max: 250, note: "single room, shared house or hostel" },
-  { label: "Eating out", min: 120, max: 300, note: "about USD 2–5 a meal" },
-  { label: "Groceries", min: 20, max: 40, note: "basics for breakfast and snacks" },
-  { label: "Public transport", min: 20, max: 50, note: "student discounts often apply" },
+  { label: "Room rent", min: 450, max: 1125, note: "single room, shared house or hostel" },
+  { label: "Eating out", min: 350, max: 875, note: "about RM 8–15 a meal" },
+  { label: "Groceries", min: 250, max: 625, note: "basics for breakfast and snacks" },
+  { label: "Public transport", min: 100, max: 250, note: "student discounts often apply" },
 ];
 
-// TODO: confirm (USD, approximate).
+// TODO: confirm (RM, approximate).
 export const basket = [
-  { item: "Meal for one", price: "$2–5" },
-  { item: "Loaf of bread", price: "$1" },
-  { item: "Rice, 1 kg", price: "$1–2" },
-  { item: "10 eggs", price: "$1–2" },
-  { item: "Whole chicken", price: "$2–4" },
-  { item: "Milk, 1 litre", price: "$1.5" },
+  { item: "Meal for one", price: "RM 8–15" },
+  { item: "Loaf of bread", price: "RM 3–4" },
+  { item: "Rice, 1 kg", price: "RM 3–5" },
+  { item: "10 eggs", price: "RM 4–6" },
+  { item: "Whole chicken", price: "RM 12–18" },
+  { item: "Milk, 1 litre", price: "RM 7" },
 ];
 
 export const work = [
@@ -151,6 +151,6 @@ export const malaysiaFaqs = [
   },
   {
     q: "How much does it cost to live in Malaysia?",
-    a: "Living costs are friendly on the wallet. As a rough guide, many students spend around USD 300–650 a month on rent, food and transport, depending on the city and lifestyle. Use the budget calculator above, and we'll give you a detailed breakdown for your chosen university.",
+    a: "Living costs are friendly on the wallet. As a rough guide, many students spend around RM 1,150–2,900 a month on rent, food and transport, depending on the city and lifestyle. Use the budget calculator above, and we'll give you a detailed breakdown for your chosen university.",
   },
 ];
