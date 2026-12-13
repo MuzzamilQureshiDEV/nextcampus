@@ -47,7 +47,7 @@ const schema = z.object({
   intake: required("Please choose an intake."),
   message: z.string().check(z.maxLength(1000, "Please keep your message under 1000 characters.")),
   consent: z.boolean().check(z.refine((v) => v, "Please agree so we can contact you on WhatsApp.")),
-  company: z.string(), // honeypot, should stay empty
+  nc_trap_x7: z.string(), // honeypot, should stay empty (name must not look like anything browsers autofill)
 });
 type Lead = z.infer<typeof schema>;
 type Status = "idle" | "loading" | "success" | "error";
@@ -156,7 +156,7 @@ export function ConsultationForm() {
       intake: "",
       message: "",
       consent: false,
-      company: "",
+      nc_trap_x7: "",
     },
   });
 
@@ -218,7 +218,7 @@ export function ConsultationForm() {
   };
 
   const onValid = async (data: Lead) => {
-    if (data.company) {
+    if (data.nc_trap_x7) {
       setStatus("success"); // bot filled the honeypot: pretend it worked
       return;
     }
@@ -358,7 +358,7 @@ export function ConsultationForm() {
           autoComplete="off"
           aria-hidden="true"
           className="absolute -left-[9999px] h-px w-px opacity-0"
-          {...register("company")}
+          {...register("nc_trap_x7")}
         />
 
         {/* STEP 1: name + WhatsApp (always visible on md+) */}
