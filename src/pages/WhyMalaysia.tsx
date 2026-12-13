@@ -1,8 +1,7 @@
-import { animateValue, AnimatePresence, m } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { ArrowRight, Briefcase, CalendarDays, Check, GraduationCap, ShoppingBasket } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { PageCTA } from "../components/PageCTA";
-import { AnimatedTabs } from "../components/ui/AnimatedTabs";
 import { Container, SectionHeading } from "../components/ui/SectionHeading";
 import { INTAKE_MONTHS } from "../data/intakes";
 import {
@@ -118,84 +117,34 @@ function ReasonTile({ r, i }: { r: Reason; i: number }) {
   );
 }
 
-/* ---------- Budget calculator ---------- */
+/* ---------- Monthly budget ---------- */
 
 const fmt = (n: number) => n.toLocaleString("en-US");
 
-function AnimatedNumber({ value }: { value: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const prev = useRef(value);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || prev.current === value) return;
-    if (prefersReducedMotion()) {
-      el.textContent = fmt(value);
-      prev.current = value;
-      return;
-    }
-    const c = animateValue({
-      keyframes: [prev.current, value],
-      duration: 600,
-      ease: [0.16, 1, 0.3, 1],
-      onUpdate: (v) => {
-        el.textContent = fmt(Math.round(v));
-      },
-    });
-    prev.current = value;
-    return () => c.stop();
-  }, [value]);
-  return (
-    <span ref={ref} className="tabular-nums">
-      {fmt(value)}
-    </span>
-  );
-}
-
-const lifestyles = [
-  { id: "budget", label: "Student budget" },
-  { id: "comfort", label: "Comfortable" },
-];
-
 function BudgetCalculator() {
-  const [style, setStyle] = useState("budget");
-  const pick = (c: (typeof monthlyCosts)[number]) => (style === "budget" ? c.min : c.max);
-  const total = monthlyCosts.reduce((s, c) => s + pick(c), 0);
-  const maxItem = Math.max(...monthlyCosts.map((c) => c.max));
+  const total = monthlyCosts.reduce((s, c) => s + c.amount, 0);
+  const maxItem = Math.max(...monthlyCosts.map((c) => c.amount));
 
   return (
     <m.div {...fadeUp} className="rounded-3xl bg-white p-6 shadow-lift sm:p-8">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p id="lifestyle-label" className="font-bold text-navy">
-          Pick your lifestyle
-        </p>
-        <AnimatedTabs
-          items={lifestyles}
-          value={style}
-          onChange={setStyle}
-          mode="radio"
-          idPrefix="lifestyle"
-          ariaLabelledBy="lifestyle-label"
-          className="!bg-surface !shadow-none"
-        />
-      </div>
+      <p className="font-bold text-navy">A typical student month</p>
 
       <ul className="mt-8 space-y-5">
-        {monthlyCosts.map((c) => (
+        {monthlyCosts.map((c, i) => (
           <li key={c.label}>
             <div className="flex items-baseline justify-between gap-4">
               <span className="font-bold text-navy">
                 {c.label} <span className="text-sm font-medium text-ink">· {c.note}</span>
               </span>
-              <span className="shrink-0 font-extrabold text-navy">
-                RM <AnimatedNumber value={pick(c)} />
-              </span>
+              <span className="shrink-0 font-extrabold text-navy tabular-nums">RM {fmt(c.amount)}</span>
             </div>
             <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-surface">
               <m.div
                 className="h-full origin-left rounded-full bg-gradient-to-r from-teal to-teal-light"
-                initial={false}
-                animate={{ scaleX: pick(c) / maxItem }}
-                transition={spring}
+                initial={{ scaleX: 0 }}
+                whileInView={{ scaleX: c.amount / maxItem }}
+                viewport={{ once: true }}
+                transition={{ ...spring, delay: 0.1 + i * 0.06 }}
               />
             </div>
           </li>
@@ -204,14 +153,14 @@ function BudgetCalculator() {
 
       <div className="mt-8 flex flex-col gap-1 rounded-2xl bg-navy p-5 text-white sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <span className="text-mist">Estimated monthly living cost</span>
-        <span className="text-3xl font-extrabold sm:text-4xl" aria-live="polite">
-          ~RM <AnimatedNumber value={total} />
+        <span className="text-3xl font-extrabold tabular-nums sm:text-4xl">
+          ~RM {fmt(total)}
           <span className="text-base font-bold text-mist"> / month</span>
         </span>
       </div>
       <p className="mt-3 text-sm">
-        Rough estimates in RM (Malaysian Ringgit), not including tuition. Prices vary by city. We'll give you a detailed breakdown for your
-        university.
+        Rough estimates in RM (Malaysian Ringgit), not including tuition. Prices vary by city. We'll give you a detailed
+        breakdown for your university.
       </p>
     </m.div>
   );
@@ -382,8 +331,8 @@ export default function WhyMalaysia() {
               Friendly on your wallet
             </h2>
             <p className="mt-5 text-lg leading-relaxed">
-              Everyday life in Malaysia costs less than in most study destinations. Switch between lifestyles to see what
-              a typical month looks like.
+              Everyday life in Malaysia costs less than in most study destinations. Here is what a typical
+              student month looks like.
             </p>
             <div className="mt-8 rounded-3xl bg-surface p-6">
               <p className="flex items-center gap-2 font-bold text-navy">

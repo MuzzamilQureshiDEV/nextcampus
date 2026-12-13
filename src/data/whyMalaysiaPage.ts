@@ -90,13 +90,13 @@ export const reasons: Reason[] = [
   },
 ];
 
-// Estimates in RM per month. "Comfortable" is 2.5x the student budget. Prices vary by city and change over time.
-export type CostItem = { label: string; min: number; max: number; note: string };
+// Student budget estimates in RM per month. Prices vary by city and change over time.
+export type CostItem = { label: string; amount: number; note: string };
 export const monthlyCosts: CostItem[] = [
-  { label: "Room rent", min: 450, max: 1125, note: "single room, shared house or hostel" },
-  { label: "Eating out", min: 350, max: 875, note: "about RM 8–15 a meal" },
-  { label: "Groceries", min: 250, max: 625, note: "basics for breakfast and snacks" },
-  { label: "Public transport", min: 100, max: 250, note: "student discounts often apply" },
+  { label: "Room rent", amount: 450, note: "single room, shared house or hostel" },
+  { label: "Eating out", amount: 350, note: "about RM 8–15 a meal" },
+  { label: "Groceries", amount: 250, note: "basics for breakfast and snacks" },
+  { label: "Public transport", amount: 100, note: "student discounts often apply" },
 ];
 
 // TODO: confirm (RM, approximate).
@@ -151,6 +151,6 @@ export const malaysiaFaqs = [
   },
   {
     q: "How much does it cost to live in Malaysia?",
-    a: "Living costs are friendly on the wallet. As a rough guide, many students spend around RM 1,150–2,900 a month on rent, food and transport, depending on the city and lifestyle. Use the budget calculator above, and we'll give you a detailed breakdown for your chosen university.",
+    a: "Living costs are friendly on the wallet. As a rough guide, many students spend around RM 1,150 a month on rent, food and transport, depending on the city. See the monthly budget above, and we'll give you a detailed breakdown for your chosen university.",
   },
 ];
