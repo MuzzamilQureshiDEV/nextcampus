@@ -5,13 +5,13 @@
 export const site = {
   name: "NextCampus",
   url: import.meta.env.VITE_SITE_URL || "https://www.example.com",
-  whatsappNumber: "[YOUR WHATSAPP NUMBER]",
-  whatsappDisplay: "[YOUR WHATSAPP NUMBER]",
+  whatsappNumber: "601125642183",
+  whatsappDisplay: "+60 11-2564 2183",
   whatsappGreeting: "Hi NextCampus! I'd like a consultation about studying in Malaysia.",
   email: "[YOUR EMAIL]",
   /** Consultation-form submissions are emailed here (see src/lib/submit.ts). */
   leadEmail: "info@websaura.com",
-  address: "[YOUR OFFICE ADDRESS], Pakistan",
+  address: "Jalan Subang 1, Subang Jaya, 47600 Selangor, Malaysia",
   hours: "[OFFICE HOURS, e.g. Mon–Sat, 10am–7pm]",
   bio: "NextCampus helps Pakistani students get admission to universities in Malaysia, from choosing a course to landing on campus.",
 } as const;

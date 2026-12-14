@@ -76,7 +76,14 @@ export default function Footer({ onHome = true }: { onHome?: boolean }) {
             </li>
             <li className="flex items-start gap-3">
               <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-teal-light" aria-hidden="true" />
-              <address className="not-italic">{site.address}</address>
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-white"
+              >
+                <address className="not-italic">{site.address}</address>
+              </a>
             </li>
             <li className="flex items-start gap-3">
               <Clock className="mt-0.5 h-5 w-5 shrink-0 text-teal-light" aria-hidden="true" />
