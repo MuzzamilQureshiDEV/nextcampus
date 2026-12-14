@@ -87,7 +87,17 @@ export default function Footer({ onHome = true }: { onHome?: boolean }) {
             </li>
             <li className="flex items-start gap-3">
               <Clock className="mt-0.5 h-5 w-5 shrink-0 text-teal-light" aria-hidden="true" />
-              <span>{site.hours}</span>
+              <span>
+                <span className="block text-sm text-mist/80">Office hours</span>
+                <dl className="mt-1 grid grid-cols-[auto_1fr] gap-x-4 gap-y-0.5">
+                  {site.hours.map((h) => (
+                    <div key={h.days} className="contents">
+                      <dt>{h.days}</dt>
+                      <dd className="font-bold text-white">{h.time}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </span>
             </li>
           </ul>
         </div>

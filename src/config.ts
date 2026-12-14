@@ -12,7 +12,12 @@ export const site = {
   /** Consultation-form submissions are emailed here (see src/lib/submit.ts). */
   leadEmail: "info@websaura.com",
   address: "Jalan Subang 1, Subang Jaya, 47600 Selangor, Malaysia",
-  hours: "[OFFICE HOURS, e.g. Mon–Sat, 10am–7pm]",
+  hours: [
+    { days: "Mon – Thu", time: "9 AM – 7 PM" },
+    { days: "Friday", time: "9 AM – 6 PM" },
+    { days: "Saturday", time: "9 AM – 4 PM" },
+    { days: "Sunday", time: "Closed" },
+  ],
   bio: "NextCampus helps Pakistani students get admission to universities in Malaysia, from choosing a course to landing on campus.",
 } as const;
 
