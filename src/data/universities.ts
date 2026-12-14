@@ -28,7 +28,7 @@ export const universities: University[] = [
     logo: "/universities/apu.webp",
     popularPrograms: ["Computer Science", "Software Engineering", "Cyber Security", "Business"],
     feeRange: "approx. RM 25,000 – RM 35,000 per year",
-    intakes: "January · March · May · July · September",
+    intakes: "Multiple intakes a year",
   },
   {
     id: "curtin",
@@ -127,7 +127,7 @@ export const universities: University[] = [
     logo: "/universities/lincoln.webp",
     popularPrograms: ["Medicine", "Nursing", "Pharmacy", "Business"],
     feeRange: "approx. RM 15,000 – RM 25,000 per year",
-    intakes: "January · May · September",
+    intakes: "March · July · November",
   },
   {
     id: "lsbf",
@@ -145,7 +145,7 @@ export const universities: University[] = [
     logo: "/universities/sunway-university.webp",
     popularPrograms: ["Business", "Computing", "Psychology", "Hospitality"],
     feeRange: "approx. RM 35,000 – RM 50,000 per year",
-    intakes: "January · March · August",
+    intakes: "February · May · September",
   },
   {
     id: "sunway-college",

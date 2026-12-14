@@ -1,9 +1,15 @@
 import { AnimatePresence, m } from "motion/react";
-import { ArrowRight, Briefcase, CalendarDays, Check, GraduationCap, ShoppingBasket } from "lucide-react";
+import { ArrowRight, Briefcase, CalendarDays, Check, Clock, GraduationCap, ShoppingBasket } from "lucide-react";
 import { useEffect, useState } from "react";
 import { PageCTA } from "../components/PageCTA";
 import { Container, SectionHeading } from "../components/ui/SectionHeading";
-import { INTAKE_MONTHS } from "../data/intakes";
+import {
+  applicationSeasons,
+  INTAKE_AVAILABILITY,
+  LEAD_TIME_MONTHS,
+  universityIntakes,
+  type IntakeLevel,
+} from "../data/intakes";
 import {
   basket,
   glance,
@@ -174,21 +180,23 @@ const FULL = [
   "July", "August", "September", "October", "November", "December",
 ];
 
+const LEVEL_STYLE: Record<IntakeLevel, { tile: string; label: string; swatch: string }> = {
+  high: { tile: "bg-yellow text-navy", label: "High", swatch: "bg-yellow" },
+  medium: { tile: "bg-teal-light/25 text-white", label: "Medium", swatch: "bg-teal-light/50" },
+  limited: { tile: "bg-white/[0.06] text-mist", label: "Limited", swatch: "bg-white/20" },
+};
+
 function IntakeCalendar() {
   // Computed after mount so it always reflects the visitor's current date.
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => setNow(new Date().getMonth()), []);
 
-  // Next intake at least 3 months away, and the 3–6-month application window before it.
+  // First high-availability intake at least LEAD_TIME_MONTHS away.
   let next = -1;
   if (now !== null) {
-    for (let k = 3; k <= 15 && next < 0; k++) if (INTAKE_MONTHS.includes(((now + k) % 12) + 1)) next = (now + k) % 12;
+    for (let k = LEAD_TIME_MONTHS; k <= LEAD_TIME_MONTHS + 12 && next < 0; k++)
+      if (INTAKE_AVAILABILITY[(now + k) % 12] === "high") next = (now + k) % 12;
   }
-  const inWindow = (mo: number) => {
-    if (next < 0) return false;
-    const d = (next - mo + 12) % 12;
-    return d >= 3 && d <= 6;
-  };
 
   return (
     <m.div {...fadeUp} className="dark-surface flex flex-col rounded-3xl bg-navy p-6 text-white sm:p-8">
@@ -198,41 +206,37 @@ function IntakeCalendar() {
         </span>
         <h3 className="text-xl font-extrabold">Intake calendar</h3>
       </div>
+      <p className="mt-3 text-mist">How many universities take new students in each month.</p>
       <ol className="mt-6 grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-4 xl:grid-cols-6">
         {MONTHS.map((label, mo) => {
-          const intake = INTAKE_MONTHS.includes(mo + 1);
-          const apply = !intake && inWindow(mo);
+          const level = LEVEL_STYLE[INTAKE_AVAILABILITY[mo]];
           return (
             <li
               key={label}
-              className={`relative flex h-16 flex-col items-center justify-center rounded-2xl text-sm font-bold transition-colors ${
-                intake
-                  ? "bg-yellow text-navy"
-                  : apply
-                    ? "bg-teal-light/20 text-teal-light"
-                    : "bg-white/[0.06] text-mist"
-              } ${mo === next ? "ring-2 ring-yellow ring-offset-2 ring-offset-navy" : ""}`}
+              className={`relative flex h-16 flex-col items-center justify-center rounded-2xl text-sm font-bold transition-colors ${level.tile} ${
+                mo === next ? "ring-2 ring-yellow ring-offset-2 ring-offset-navy" : ""
+              }`}
             >
               {label}
-              {intake && <span className="text-[11px] font-extrabold tracking-wide uppercase">Intake</span>}
-              {mo === now && <span className="text-[11px] font-bold text-white/70">Today</span>}
+              <span className="text-[11px] font-extrabold tracking-wide uppercase">
+                {mo === now ? "Today" : level.label}
+              </span>
             </li>
           );
         })}
       </ol>
       <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-mist">
-        <span className="flex items-center gap-2">
-          <span className="h-3 w-3 rounded bg-yellow" aria-hidden="true" /> Intake month
-        </span>
-        <span className="flex items-center gap-2">
-          <span className="h-3 w-3 rounded bg-teal-light/40" aria-hidden="true" /> Best time to apply
-        </span>
+        {Object.values(LEVEL_STYLE).map((l) => (
+          <span key={l.label} className="flex items-center gap-2">
+            <span className={`h-3 w-3 rounded ${l.swatch}`} aria-hidden="true" /> {l.label} availability
+          </span>
+        ))}
       </div>
       <p className="mt-5 min-h-[3rem] text-lg leading-snug" aria-live="polite">
         {next >= 0 && (
           <>
             Aiming for <strong className="text-yellow">{FULL[next]}</strong>? Start your application now so there's time
-            for your offer letter and visa.
+            for your offer letter and EMGS student pass.
           </>
         )}
       </p>
@@ -246,6 +250,64 @@ function IntakeCalendar() {
   );
 }
 
+function UniversityIntakes() {
+  return (
+    <m.div {...fadeUp} className="rounded-3xl bg-white p-6 shadow-soft sm:p-8">
+      <div className="flex items-center gap-3">
+        <span className="grid h-11 w-11 place-items-center rounded-2xl bg-teal/10 text-teal">
+          <GraduationCap className="h-5 w-5" aria-hidden="true" />
+        </span>
+        <h3 className="text-xl font-extrabold text-navy">Intakes by university</h3>
+      </div>
+      <table className="mt-5 w-full text-left">
+        <thead>
+          <tr className="border-b border-navy/10 text-xs font-extrabold tracking-[0.14em] text-teal-dark uppercase">
+            <th scope="col" className="pb-3 font-extrabold">University</th>
+            <th scope="col" className="pb-3 text-right font-extrabold">Common intakes</th>
+          </tr>
+        </thead>
+        <tbody>
+          {universityIntakes.map((u) => (
+            <tr key={u.name} className="border-b border-navy/5 last:border-0">
+              <th scope="row" className="py-3 pr-4 font-bold text-navy">{u.name}</th>
+              <td className="py-3 text-right">{u.intakes}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="mt-4 text-sm">Exact dates vary by program and year. We'll confirm yours.</p>
+    </m.div>
+  );
+}
+
+function ApplicationSeasons() {
+  return (
+    <m.div {...fadeUpDelayed(1)} className="flex flex-col rounded-3xl bg-white p-6 shadow-soft sm:p-8">
+      <div className="flex items-center gap-3">
+        <span className="grid h-11 w-11 place-items-center rounded-2xl bg-teal/10 text-teal">
+          <Clock className="h-5 w-5" aria-hidden="true" />
+        </span>
+        <h3 className="text-xl font-extrabold text-navy">When students apply</h3>
+      </div>
+      <ol className="mt-5 space-y-3">
+        {applicationSeasons.map((s) => (
+          <li key={s.period} className="rounded-2xl bg-surface p-4">
+            <span className="block font-extrabold text-navy">{s.period}</span>
+            <span className="text-sm">Students applying for {s.target}</span>
+          </li>
+        ))}
+      </ol>
+      <div className="mt-5 rounded-2xl border border-yellow/60 bg-yellow/10 p-4 lg:mt-auto">
+        <p className="font-bold text-navy">Important</p>
+        <p className="mt-1 text-sm">
+          International students also need time for EMGS student pass processing. Ideally, start your application and
+          documents 3–4 months before your intake.
+        </p>
+      </div>
+    </m.div>
+  );
+}
+
 /* ---------- Page ---------- */
 
 export default function WhyMalaysia() {
@@ -255,7 +317,7 @@ export default function WhyMalaysia() {
     const prev = desc?.getAttribute("content");
     desc?.setAttribute(
       "content",
-      "Why Pakistani students choose Malaysia: English-taught degrees, affordable living, halal food, three intakes a year and part-time work. Estimate your monthly budget and find your next intake.",
+      "Why Pakistani students choose Malaysia: English-taught degrees, affordable living, halal food, intakes almost every month and part-time work. Estimate your monthly budget and find your next intake.",
     );
     return () => {
       if (prev) desc?.setAttribute("content", prev);
@@ -360,7 +422,7 @@ export default function WhyMalaysia() {
             id="plan-title"
             eyebrow="Plan ahead"
             title="Intakes, work and life after graduation"
-            intro="Three chances a year to start, and the option to earn while you study."
+            intro="Intakes almost every month, and the option to earn while you study."
           />
           <div className="mt-12 grid gap-5 lg:mt-14 lg:grid-cols-2">
             <IntakeCalendar />
@@ -388,6 +450,10 @@ export default function WhyMalaysia() {
                 </m.div>
               ))}
             </div>
+          </div>
+          <div className="mt-5 grid gap-5 lg:grid-cols-2">
+            <UniversityIntakes />
+            <ApplicationSeasons />
           </div>
         </Container>
       </section>

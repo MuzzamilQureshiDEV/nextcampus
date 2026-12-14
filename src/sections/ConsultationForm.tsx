@@ -161,7 +161,7 @@ export function ConsultationForm() {
   });
 
   // Computed on the client so prerendered HTML never shows stale intakes.
-  useEffect(() => setIntakes(nextIntakes(3)), []);
+  useEffect(() => setIntakes(nextIntakes(6)), []);
 
   // "Ask about this university" on a university card.
   useEffect(

@@ -131,7 +131,7 @@ export const faqs = [
   },
   {
     q: "When are the intakes?",
-    a: "Most universities have two or three intakes a year, commonly around January/February, May/June and September/October. Exact dates differ by university and program, so we'll match you to an intake that fits your timeline.",
+    a: "Malaysia has intakes almost every month, with the most between January and May, in July, and in September and October. Each university has its own months and they differ by program, so we'll match you to an intake that fits your timeline. Start 3 to 4 months before your intake to leave time for the EMGS student pass.",
   },
   {
     q: "Which documents do I need?",

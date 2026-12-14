@@ -18,7 +18,7 @@ export const marquee = [
   "English-taught degrees",
   "Halal food everywhere",
   "UK & Australian branch campuses",
-  "3 intakes a year",
+  "Intakes almost every month",
   "Part-time work in breaks",
   "Kuala Lumpur city life",
   "Beaches & rainforests",
@@ -28,7 +28,7 @@ export const marquee = [
 
 export const glance = [
   { value: "13 + 3", label: "states and federal territories" },
-  { value: "3", label: "intakes a year: Jan, May, Sep" },
+  { value: "9", label: "months a year with high intake availability" },
   { value: "20 hrs", label: "a week of part-time work in semester breaks" },
   { value: "MQA", label: "national quality agency for degrees" },
 ];
@@ -135,7 +135,7 @@ export const malaysiaFaqs = [
   },
   {
     q: "When are the intakes, and when should I apply?",
-    a: "Most universities have three intakes a year: January, May and September. Exact dates vary by university and program. Start your application 3 to 6 months before the intake you want, so there's time for your offer letter and EMGS visa.",
+    a: "Malaysia has intakes almost every month. January to May, July, September and October are the busiest; June and August have fewer, and November and December only a few. Each university has its own months, for example Sunway in February, May and September, or Monash in February, July and October. Start your application and documents 3 to 4 months before the intake you want, so there's time for your offer letter and EMGS student pass.",
   },
   {
     q: "Are Malaysian degrees recognised in Pakistan?",
