@@ -3,7 +3,7 @@ import { PressButton } from "../components/ui/PressButton";
 
 export default function NotFound() {
   useEffect(() => {
-    document.title = "Page not found | UniRise";
+    document.title = "Page not found | Avenir Uni";
     const meta = document.createElement("meta");
     meta.name = "robots";
     meta.content = "noindex";

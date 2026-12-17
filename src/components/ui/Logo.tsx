@@ -1,6 +1,6 @@
 /**
  * Inline logo (no network request, recolours instantly when the navbar turns solid).
- * Icon paths match /public/brand/unirise-icon.svg; wordmark is "Uni" 800 + "Rise" 500 teal.
+ * Icon paths match /public/brand/avenir-uni-icon.svg; wordmark is "Avenir" 800 + "Uni" 500 teal.
  */
 type Props = { tone?: "dark" | "light"; className?: string };
 
@@ -30,10 +30,10 @@ export function Logo({ tone = "dark", className = "" }: Props) {
       </svg>
       <span className="text-[1.3rem] leading-none tracking-tight">
         <span className="font-extrabold" style={{ ...t, color: c.uni }}>
-          Uni
-        </span>
+          Avenir
+        </span>{" "}
         <span className="font-medium" style={{ ...t, color: c.rise }}>
-          Rise
+          Uni
         </span>
       </span>
     </span>

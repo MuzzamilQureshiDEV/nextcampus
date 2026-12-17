@@ -1,6 +1,6 @@
-# UniRise website
+# Avenir Uni website
 
-Landing page for UniRise, a study-in-Malaysia consultancy for Pakistani students. Built with React 18, Vite, TypeScript, Tailwind CSS v4 and Motion.
+Landing page for Avenir Uni, a study-in-Malaysia consultancy for Pakistani students. Built with React 18, Vite, TypeScript, Tailwind CSS v4 and Motion.
 
 ```bash
 npm install

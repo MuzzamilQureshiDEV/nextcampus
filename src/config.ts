@@ -3,12 +3,12 @@
  * WhatsApp number: international format, digits only is fine (e.g. 923001234567).
  */
 export const site = {
-  name: "UniRise",
+  name: "Avenir Uni",
   url: import.meta.env.VITE_SITE_URL || "https://www.example.com",
   whatsappNumber: "601125642183",
   whatsappDisplay: "+60 11-2564 2183",
-  whatsappGreeting: "Hi UniRise! I'd like a consultation about studying in Malaysia.",
-  email: "info@unirise.com",
+  whatsappGreeting: "Hi Avenir Uni! I'd like a consultation about studying in Malaysia.",
+  email: "info@avenieruni.com",
   /** Consultation-form submissions are emailed here (see src/lib/submit.ts). */
   leadEmail: "info@websaura.com",
   address: "Jalan Subang 1, Subang Jaya, 47600 Selangor, Malaysia",
@@ -18,7 +18,7 @@ export const site = {
     { days: "Saturday", time: "9 AM – 4 PM" },
     { days: "Sunday", time: "Closed" },
   ],
-  bio: "UniRise helps Pakistani students get admission to universities in Malaysia, from choosing a course to landing on campus.",
+  bio: "Avenir Uni helps Pakistani students get admission to universities in Malaysia, from choosing a course to landing on campus.",
 } as const;
 
 export type SocialKey = "facebook" | "instagram" | "tiktok" | "linkedin" | "youtube";

@@ -240,7 +240,7 @@ export function ConsultationForm() {
       setStatus("success");
       track("generate_lead", { program_level: data.level, city: data.city });
     } catch (err) {
-      console.error("[UniRise] Could not send the consultation form:", err);
+      console.error("[Avenir Uni] Could not send the consultation form:", err);
       setStatus("error");
     }
   };
@@ -261,7 +261,7 @@ export function ConsultationForm() {
 
   const sendOnWhatsApp = () => {
     const v = getValues();
-    const lines = ["Hi UniRise! I'd like a consultation about studying in Malaysia.", ""];
+    const lines = ["Hi Avenir Uni! I'd like a consultation about studying in Malaysia.", ""];
     const add = (k: string, val?: string) => val && val.trim() && lines.push(`${k}: ${val.trim()}`);
     add("Name", v.name);
     add("WhatsApp", v.phone);
@@ -552,7 +552,7 @@ export function ConsultationForm() {
             </div>
           )}
           {done && (
-            <p className="text-sm font-bold text-teal-dark">Thank you! A UniRise advisor will message you on WhatsApp.</p>
+            <p className="text-sm font-bold text-teal-dark">Thank you! A Avenir Uni advisor will message you on WhatsApp.</p>
           )}
         </div>
       </form>

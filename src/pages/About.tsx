@@ -49,12 +49,12 @@ function LeaderCard({ leader, i }: { leader: Leader; i: number }) {
 
 export default function About() {
   useEffect(() => {
-    document.title = "About Us | UniRise: Study in Malaysia from Pakistan";
+    document.title = "About Us | Avenir Uni: Study in Malaysia from Pakistan";
     const desc = document.querySelector('meta[name="description"]');
     const prev = desc?.getAttribute("content");
     desc?.setAttribute(
       "content",
-      "Meet UniRise, founded by Muzzamil A Qureshi and Syed Mehdi Nisar. We help Pakistani students get admission to Malaysian universities, from application to EMGS visa.",
+      "Meet Avenir Uni, founded by Muzzamil A Qureshi and Syed Mehdi Nisar. We help Pakistani students get admission to Malaysian universities, from application to EMGS visa.",
     );
     return () => {
       if (prev) desc?.setAttribute("content", prev);
@@ -136,7 +136,7 @@ export default function About() {
             id="leaders-title"
             eyebrow="Leadership"
             title="Founders and leading partners"
-            intro="UniRise is led by its two founders, who stay personally involved in guiding students."
+            intro="Avenir Uni is led by its two founders, who stay personally involved in guiding students."
           />
           <div className="mx-auto mt-12 grid max-w-5xl gap-5 lg:mt-14">
             {leaders.map((l, i) => (

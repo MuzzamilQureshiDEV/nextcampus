@@ -96,7 +96,7 @@ export function Navbar({ onHome, path = "/" }: { onHome: boolean; path?: string 
         animate={{ y: scrolled ? -5 : 0 }}
         transition={spring}
       >
-        <a href={onHome ? "#top" : "/"} aria-label="UniRise home" className="rounded-lg">
+        <a href={onHome ? "#top" : "/"} aria-label="Avenir Uni home" className="rounded-lg">
           <m.span
             className="block origin-left"
             initial={false}
