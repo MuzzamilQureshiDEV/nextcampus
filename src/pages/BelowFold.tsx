@@ -4,7 +4,6 @@ import Programs from "../sections/Programs";
 import Universities from "../sections/Universities";
 import HowItWorks from "../sections/HowItWorks";
 import Services from "../sections/Services";
-import Testimonials from "../sections/Testimonials";
 import FAQ from "../sections/FAQ";
 import FinalCTA from "../sections/FinalCTA";
 
@@ -22,8 +21,7 @@ export default function BelowFold() {
       <Universities />
       <HowItWorks />
       <Services />
-      <Testimonials />
-      <FAQ />
+      <FAQ className="bg-surface" />
       <FinalCTA />
     </>
   );

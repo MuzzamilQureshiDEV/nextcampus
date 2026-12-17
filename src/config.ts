@@ -8,7 +8,7 @@ export const site = {
   whatsappNumber: "601125642183",
   whatsappDisplay: "+60 11-2564 2183",
   whatsappGreeting: "Hi UniRise! I'd like a consultation about studying in Malaysia.",
-  email: "[YOUR EMAIL]",
+  email: "info@unirise.com",
   /** Consultation-form submissions are emailed here (see src/lib/submit.ts). */
   leadEmail: "info@websaura.com",
   address: "Jalan Subang 1, Subang Jaya, 47600 Selangor, Malaysia",
