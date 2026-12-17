@@ -312,7 +312,7 @@ function ApplicationSeasons() {
 
 export default function WhyMalaysia() {
   useEffect(() => {
-    document.title = "Why Study in Malaysia? | NextCampus for Pakistani Students";
+    document.title = "Why Study in Malaysia? | UniRise for Pakistani Students";
     const desc = document.querySelector('meta[name="description"]');
     const prev = desc?.getAttribute("content");
     desc?.setAttribute(

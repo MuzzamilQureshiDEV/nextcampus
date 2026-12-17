@@ -44,7 +44,7 @@ export async function submitLead(payload: Record<string, string>) {
       const msg = data.message || `Lead email failed (${res.status})`;
       if (/activat/i.test(msg)) {
         // One-time setup: FormSubmit rejects leads until the inbox owner clicks "Activate Form".
-        console.error(`[NextCampus] Lead email is not active yet. Open ${site.leadEmail} and click "Activate Form" in the email from FormSubmit.`);
+        console.error(`[UniRise] Lead email is not active yet. Open ${site.leadEmail} and click "Activate Form" in the email from FormSubmit.`);
       }
       throw new Error(msg);
     }

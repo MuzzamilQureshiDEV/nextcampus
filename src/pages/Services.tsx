@@ -10,12 +10,12 @@ import { fadeUp, fadeUpDelayed } from "../lib/motion";
 
 export default function Services() {
   useEffect(() => {
-    document.title = "Our Services | NextCampus: Study in Malaysia from Pakistan";
+    document.title = "Our Services | UniRise: Study in Malaysia from Pakistan";
     const desc = document.querySelector('meta[name="description"]');
     const prev = desc?.getAttribute("content");
     desc?.setAttribute(
       "content",
-      "Assessment, university applications, scholarships, accommodation, EMGS visa, travel and progress reports for parents. NextCampus supports Pakistani students at every step of studying in Malaysia.",
+      "Assessment, university applications, scholarships, accommodation, EMGS visa, travel and progress reports for parents. UniRise supports Pakistani students at every step of studying in Malaysia.",
     );
     return () => {
       if (prev) desc?.setAttribute("content", prev);

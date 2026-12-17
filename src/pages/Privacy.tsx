@@ -4,7 +4,7 @@ import { site } from "../config";
 // TODO: have this policy reviewed before launch. It's a plain-language starting point, not legal advice.
 export default function Privacy() {
   useEffect(() => {
-    document.title = "Privacy Policy | NextCampus";
+    document.title = "Privacy Policy | UniRise";
   }, []);
 
   return (

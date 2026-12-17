@@ -1,12 +1,12 @@
 /**
  * Inline logo (no network request, recolours instantly when the navbar turns solid).
- * Icon paths match /public/brand/nextcampus-icon.svg; wordmark is "Next" 800 + "Campus" 500 teal.
+ * Icon paths match /public/brand/unirise-icon.svg; wordmark is "Uni" 800 + "Rise" 500 teal.
  */
 type Props = { tone?: "dark" | "light"; className?: string };
 
 const palette = {
-  dark: { roof: "#0B2545", base: "#13315C", arrow: "#0E8C8C", next: "#0B2545", campus: "#0E8C8C" },
-  light: { roof: "#FFFFFF", base: "#C9D6E8", arrow: "#3FD1C4", next: "#FFFFFF", campus: "#3FD1C4" },
+  dark: { roof: "#0B2545", base: "#13315C", arrow: "#0E8C8C", uni: "#0B2545", rise: "#0E8C8C" },
+  light: { roof: "#FFFFFF", base: "#C9D6E8", arrow: "#3FD1C4", uni: "#FFFFFF", rise: "#3FD1C4" },
 };
 
 const t = { transition: "fill .25s, stroke .25s, color .25s" };
@@ -29,11 +29,11 @@ export function Logo({ tone = "dark", className = "" }: Props) {
         />
       </svg>
       <span className="text-[1.3rem] leading-none tracking-tight">
-        <span className="font-extrabold" style={{ ...t, color: c.next }}>
-          Next
+        <span className="font-extrabold" style={{ ...t, color: c.uni }}>
+          Uni
         </span>
-        <span className="font-medium" style={{ ...t, color: c.campus }}>
-          Campus
+        <span className="font-medium" style={{ ...t, color: c.rise }}>
+          Rise
         </span>
       </span>
     </span>
