@@ -26,10 +26,6 @@ export type SocialKey = "facebook" | "instagram" | "tiktok" | "linkedin" | "yout
 // TODO: replace with your real profile URLs. Remove any you don't use.
 export const socials: { key: SocialKey; label: string; href: string }[] = [
   { key: "facebook", label: "Facebook", href: "https://www.facebook.com/" },
-  { key: "instagram", label: "Instagram", href: "https://www.instagram.com/" },
-  { key: "tiktok", label: "TikTok", href: "https://www.tiktok.com/" },
-  { key: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/" },
-  { key: "youtube", label: "YouTube", href: "https://www.youtube.com/" },
 ];
 
 /** Nav links. `href` = a separate page; otherwise it scrolls to the section with that id on the home page. */
