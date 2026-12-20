@@ -1,11 +1,13 @@
 <?php
 /**
- * Avenir Uni consultation form: emails each lead to LEAD_TO using the hosting server's mail().
+ * Avenir Uni consultation form: emails each lead to LEAD_TO.
+ * Sends through the mailbox over SMTP when smtp-config.php has its password (see smtp-config.example.php),
+ * otherwise falls back to the server's mail().
  * Runs on Hostinger (PHP). The website POSTs JSON here from /src/lib/submit.ts.
  */
 
 const LEAD_TO = 'admin@aveniruni.com';
-const MAIL_FROM = 'admin@aveniruni.com';          // must be an address on this domain for SPF to pass
+const MAIL_FROM = 'admin@aveniruni.com';          // the mailbox that sends (and receives) the leads
 const ALLOWED_ORIGINS = ['https://aveniruni.com', 'https://www.aveniruni.com'];
 const RATE_LIMIT = 5;                             // submissions per IP ...
 const RATE_WINDOW = 600;                          // ... per 10 minutes
@@ -110,17 +112,98 @@ $body = '<!doctype html><html><body style="font-family:Arial,sans-serif;color:#0
     . '<p style="margin-top:16px"><a href="https://wa.me/' . $waDigits . '" style="color:#0b7373;font-weight:bold">Reply on WhatsApp</a></p>'
     . '</body></html>';
 
-$subject = '=?UTF-8?B?' . base64_encode('New consultation request: ' . $lead['name']) . '?=';
-$headers = implode("\r\n", [
-    'MIME-Version: 1.0',
-    'Content-Type: text/html; charset=UTF-8',
-    'From: Avenir Uni Website <' . MAIL_FROM . '>',
-    'X-Mailer: AvenirUni-Lead',
-]);
+$subject = 'New consultation request: ' . $lead['name'];
 
-if (!mail(LEAD_TO, $subject, $body, $headers, '-f' . MAIL_FROM)) {
-    error_log('[avenir-lead] mail() failed');
-    respond(500, ['success' => false, 'message' => 'Could not send right now']);
+$config = is_file(__DIR__ . '/smtp-config.php') ? include __DIR__ . '/smtp-config.php' : null;
+if (is_array($config) && !empty($config['password'])) {
+    // Preferred: send through the mailbox over authenticated SMTP, so SPF and DKIM pass and the mail is delivered.
+    $error = smtp_send($config, MAIL_FROM, LEAD_TO, $subject, $body);
+    if ($error !== null) {
+        error_log('[avenir-lead] SMTP failed: ' . $error);
+        respond(502, ['success' => false, 'message' => 'Could not send right now']);
+    }
+} else {
+    // Fallback when no mailbox password is configured: the server's mail(), which may land in spam.
+    $headers = implode("\r\n", [
+        'MIME-Version: 1.0',
+        'Content-Type: text/html; charset=UTF-8',
+        'From: Avenir Uni Website <' . MAIL_FROM . '>',
+    ]);
+    if (!mail(LEAD_TO, encode_header($subject), $body, $headers, '-f' . MAIL_FROM)) {
+        error_log('[avenir-lead] mail() failed');
+        respond(500, ['success' => false, 'message' => 'Could not send right now']);
+    }
 }
 
 respond(200, ['success' => true]);
+
+function encode_header(string $text): string
+{
+    return '=?UTF-8?B?' . base64_encode($text) . '?=';
+}
+
+/** Minimal SMTP client (implicit TLS, AUTH LOGIN). Returns null on success, or the error. */
+function smtp_send(array $cfg, string $from, string $to, string $subject, string $html): ?string
+{
+    $host = $cfg['host'] ?? 'smtp.hostinger.com';
+    $port = (int) ($cfg['port'] ?? 465);
+    $sock = @stream_socket_client("ssl://$host:$port", $errno, $errstr, 15);
+    if (!$sock) {
+        return "connect: $errstr ($errno)";
+    }
+    stream_set_timeout($sock, 15);
+
+    $read = static function () use ($sock): string {
+        $out = '';
+        while (($line = fgets($sock, 1024)) !== false) {
+            $out .= $line;
+            if (strlen($line) < 4 || $line[3] === ' ') {
+                break;
+            }
+        }
+        return $out;
+    };
+    $cmd = static function (?string $line, int $expect) use ($sock, $read): ?string {
+        if ($line !== null) {
+            fwrite($sock, $line . "\r\n");
+        }
+        $reply = $read();
+        return (int) substr($reply, 0, 3) === $expect ? null : trim($reply);
+    };
+
+    $domain = substr(strrchr($from, '@'), 1);
+    $message = implode("\r\n", [
+        'Date: ' . date('r'),
+        'From: ' . encode_header('Avenir Uni Website') . " <$from>",
+        "To: <$to>",
+        'Subject: ' . encode_header($subject),
+        'Message-ID: <' . bin2hex(random_bytes(12)) . "@$domain>",
+        'MIME-Version: 1.0',
+        'Content-Type: text/html; charset=UTF-8',
+        'Content-Transfer-Encoding: base64',
+        '',
+        rtrim(chunk_split(base64_encode($html), 76, "\r\n")),
+    ]);
+
+    $steps = [
+        [null, 220],
+        ["EHLO $domain", 250],
+        ['AUTH LOGIN', 334],
+        [base64_encode($cfg['username']), 334],
+        [base64_encode($cfg['password']), 235],
+        ["MAIL FROM:<$from>", 250],
+        ["RCPT TO:<$to>", 250],
+        ['DATA', 354],
+        [$message . "\r\n.", 250],
+    ];
+    foreach ($steps as $i => [$line, $expect]) {
+        $err = $cmd($line, $expect);
+        if ($err !== null) {
+            fclose($sock);
+            return ($i === 4 ? 'auth' : 'step ' . $i) . ': ' . $err;
+        }
+    }
+    fwrite($sock, "QUIT\r\n");
+    fclose($sock);
+    return null;
+}

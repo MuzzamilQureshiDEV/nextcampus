@@ -552,7 +552,7 @@ export function ConsultationForm() {
             </div>
           )}
           {done && (
-            <p className="text-sm font-bold text-teal-dark">Thank you! A Avenir Uni advisor will message you on WhatsApp.</p>
+            <p className="text-sm font-bold text-teal-dark">Thank you! An Avenir Uni advisor will message you on WhatsApp.</p>
           )}
         </div>
       </form>

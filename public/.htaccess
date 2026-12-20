@@ -6,6 +6,11 @@ DirectorySlash Off
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
 
+# Never serve the mailer's config (holds the mailbox password) or its example
+<FilesMatch "^smtp-config.*\.php$">
+  Require all denied
+</FilesMatch>
+
 RewriteEngine On
 
 # 1. One canonical origin: HTTPS, no www
