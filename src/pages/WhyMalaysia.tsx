@@ -23,6 +23,7 @@ import {
 } from "../data/whyMalaysiaPage";
 import { fadeUp, fadeUpDelayed, prefersReducedMotion, spring } from "../lib/motion";
 import FAQ from "../sections/FAQ";
+import { PAGES, usePageMeta } from "../seo";
 
 /* ---------- Hero: rotating word ---------- */
 
@@ -311,18 +312,7 @@ function ApplicationSeasons() {
 /* ---------- Page ---------- */
 
 export default function WhyMalaysia() {
-  useEffect(() => {
-    document.title = "Why Study in Malaysia? | Avenir Uni for Pakistani Students";
-    const desc = document.querySelector('meta[name="description"]');
-    const prev = desc?.getAttribute("content");
-    desc?.setAttribute(
-      "content",
-      "Why Pakistani students choose Malaysia: English-taught degrees, affordable living, halal food, intakes almost every month and part-time work. Estimate your monthly budget and find your next intake.",
-    );
-    return () => {
-      if (prev) desc?.setAttribute("content", prev);
-    };
-  }, []);
+  usePageMeta(PAGES["/why-malaysia"]);
 
   return (
     <>

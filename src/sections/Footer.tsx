@@ -105,7 +105,7 @@ export default function Footer({ onHome = true }: { onHome?: boolean }) {
 
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col-reverse items-start justify-between gap-4 px-4 py-6 text-sm sm:flex-row sm:items-center sm:px-6 lg:px-8">
-          <p>
+          <p suppressHydrationWarning>
             © {new Date().getFullYear()} {site.name}. All rights reserved.
           </p>
           <ExpandButton label="Back to top" size={44} onClick={toTop} icon={<ArrowUp className="h-5 w-5" aria-hidden="true" />} />

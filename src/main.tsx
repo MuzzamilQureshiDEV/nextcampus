@@ -12,16 +12,10 @@ const app = (
   </StrictMode>
 );
 
-// The home page is prerendered at build time (see scripts/prerender.mjs), so hydrate it.
-// Other routes are served the same HTML, so render them fresh.
-if (path === "/" && container.hasChildNodes()) {
-  hydrateRoot(container, app, {
-    // #419 = a Suspense boundary the server intentionally left for the client (our lazy below-the-fold
-    // chunk). It's expected, not a bug, so keep the console clean and report anything else.
-    onRecoverableError(error) {
-      if (!String((error as Error)?.message).includes("419")) console.error(error);
-    },
-  });
+// Every page (and the 404 page) is prerendered at build time (see scripts/prerender.mjs), so hydrate it.
+// The dev server serves an empty #root, so render fresh there.
+if (container.hasChildNodes()) {
+  hydrateRoot(container, app);
 } else {
   container.textContent = "";
   createRoot(container).render(app);

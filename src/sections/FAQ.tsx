@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ICONS, MorphIcon } from "../components/ui/MorphIcon";
 import { Container, SectionHeading } from "../components/ui/SectionHeading";
 import { faqs } from "../data/content";
+import { jsonLd } from "../seo";
 
 type Props = {
   items?: { q: string; a: string }[];
@@ -20,21 +21,18 @@ export default function FAQ({
 }: Props) {
   const [open, setOpen] = useState<number | null>(0);
 
-  // FAQPage structured data for rich results, generated from the same content.
-  useEffect(() => {
-    const s = document.createElement("script");
-    s.type = "application/ld+json";
-    s.text = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-    });
-    document.head.appendChild(s);
-    return () => s.remove();
-  }, [items]);
 
   return (
     <section id={id} aria-labelledby={`${id}-title`} className={`scroll-mt-20 py-20 sm:py-28 ${className}`}>
+      {/* FAQPage structured data for rich results, generated from the same content and present in the static HTML. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+        })}
+      />
       <Container className="max-w-3xl">
         <SectionHeading id={`${id}-title`} eyebrow={eyebrow} title={title} />
         <div className="mt-10 border-t border-navy/10">

@@ -1,11 +1,9 @@
-import { useEffect } from "react";
 import { site } from "../config";
+import { PAGES, usePageMeta } from "../seo";
 
 // TODO: have this policy reviewed before launch. It's a plain-language starting point, not legal advice.
 export default function Privacy() {
-  useEffect(() => {
-    document.title = "Privacy Policy | Avenir Uni";
-  }, []);
+  usePageMeta(PAGES["/privacy"]);
 
   return (
     <section className="bg-white pt-32 pb-20 sm:pt-40">

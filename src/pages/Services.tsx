@@ -1,26 +1,15 @@
 import { Check } from "lucide-react";
 import { m } from "motion/react";
-import { useEffect } from "react";
 import { PageCTA } from "../components/PageCTA";
 import { Container, SectionHeading } from "../components/ui/SectionHeading";
 import { steps } from "../data/content";
 import { serviceDetails } from "../data/servicesPage";
 import { site } from "../config";
 import { fadeUp, fadeUpDelayed } from "../lib/motion";
+import { PAGES, usePageMeta } from "../seo";
 
 export default function Services() {
-  useEffect(() => {
-    document.title = "Our Services | Avenir Uni: Study in Malaysia from Pakistan";
-    const desc = document.querySelector('meta[name="description"]');
-    const prev = desc?.getAttribute("content");
-    desc?.setAttribute(
-      "content",
-      "Assessment, university applications, scholarships, accommodation, EMGS visa, travel and progress reports for parents. Avenir Uni supports Pakistani students at every step of studying in Malaysia.",
-    );
-    return () => {
-      if (prev) desc?.setAttribute("content", prev);
-    };
-  }, []);
+  usePageMeta(PAGES["/services"]);
 
   return (
     <>

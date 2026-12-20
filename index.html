@@ -14,7 +14,10 @@
     <!-- Font is self-hosted (Plus Jakarta Sans from Google Fonts, latin subset) and preloaded -->
     <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
 
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/brand/avenir-uni-icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="mask-icon" href="/brand/avenir-uni-icon.svg" color="#0B2545" />
 
     <!-- Open Graph / social -->
@@ -27,8 +30,9 @@
       property="og:description"
       content="University admissions in Malaysia for Pakistani students, from application to EMGS visa. Book a consultation."
     />
-    <!-- TODO: add your Facebook cover image at public/brand/facebook-cover.jpg (1200x630 recommended) -->
-    <meta property="og:image" content="%VITE_SITE_URL%/brand/facebook-cover.jpg" />
+    <meta property="og:image" content="%VITE_SITE_URL%/brand/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Avenir Uni: study in Malaysia from Pakistan" />
     <meta name="twitter:card" content="summary_large_image" />
 
@@ -39,7 +43,9 @@
         "name": "Avenir Uni",
         "description": "Study-abroad consultancy helping Pakistani students get admission to universities in Malaysia.",
         "url": "%VITE_SITE_URL%/",
-        "logo": "%VITE_SITE_URL%/brand/avenir-uni-icon-social.svg",
+        "logo": "%VITE_SITE_URL%/brand/avenir-uni-icon-512.png",
+        "image": "%VITE_SITE_URL%/brand/og-image.jpg",
+        "email": "info@aveniruni.com",
         "telephone": "+60 11-2564 2183",
         "openingHours": ["Mo-Th 09:00-19:00", "Fr 09:00-18:00", "Sa 09:00-16:00"],
         "address": {
@@ -53,6 +59,9 @@
         "areaServed": { "@type": "Country", "name": "Pakistan" },
         "knowsAbout": ["Study in Malaysia", "University admissions", "EMGS student visa"]
       }
+    </script>
+    <script type="application/ld+json">
+      { "@context": "https://schema.org", "@type": "WebSite", "name": "Avenir Uni", "url": "%VITE_SITE_URL%/" }
     </script>
   </head>
   <body>

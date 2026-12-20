@@ -1,6 +1,5 @@
 import { Check } from "lucide-react";
 import { m } from "motion/react";
-import { useEffect } from "react";
 import { PageCTA } from "../components/PageCTA";
 import { Counter } from "../components/ui/Counter";
 import { Container, SectionHeading } from "../components/ui/SectionHeading";
@@ -8,6 +7,7 @@ import { aboutSections, leaders, values, type Leader } from "../data/about";
 import { stats } from "../data/stats";
 import { site } from "../config";
 import { fadeUp, fadeUpDelayed } from "../lib/motion";
+import { PAGES, usePageMeta } from "../seo";
 
 const initials = (name: string) =>
   name
@@ -48,18 +48,7 @@ function LeaderCard({ leader, i }: { leader: Leader; i: number }) {
 }
 
 export default function About() {
-  useEffect(() => {
-    document.title = "About Us | Avenir Uni: Study in Malaysia from Pakistan";
-    const desc = document.querySelector('meta[name="description"]');
-    const prev = desc?.getAttribute("content");
-    desc?.setAttribute(
-      "content",
-      "Meet Avenir Uni, founded by Muzzamil A Qureshi and Syed Mehdi Nisar. We help Pakistani students get admission to Malaysian universities, from application to EMGS visa.",
-    );
-    return () => {
-      if (prev) desc?.setAttribute("content", prev);
-    };
-  }, []);
+  usePageMeta(PAGES["/about"]);
 
   return (
     <>

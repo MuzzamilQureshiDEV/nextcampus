@@ -31,7 +31,7 @@ const PK_MOBILE = /^(?:\+92|0092|0)3\d{9}$/;
 const normalizePhone = (v: string) => v.replace(/[\s()-]/g, "");
 
 // zod/mini: same validation as classic zod at a fraction of the bundle size.
-const required = (message: string) => z.string().check(z.trim(), z.minLength(1, message));
+const required = (message: string) => z.string().check(z.trim(), z.minLength(1, message), z.maxLength(100, message));
 const schema = z.object({
   name: z.string().check(z.trim(), z.minLength(2, "Please enter your full name."), z.maxLength(80, "That name looks too long.")),
   phone: z
