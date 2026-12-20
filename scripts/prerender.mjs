@@ -16,6 +16,11 @@ const { render, PAGES, NOT_FOUND } = await import(pathToFileURL(path.join(ssrDir
 const template = await readFile(path.join(dist, "index.html"), "utf8");
 if (!template.includes('<div id="root"></div>')) throw new Error("Root element not found in dist/index.html");
 
+// Inline the stylesheet (about 10 kB gzipped) so first paint never waits on a second request.
+const cssLink = template.match(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/);
+if (!cssLink) throw new Error("Stylesheet link not found in dist/index.html");
+const css = (await readFile(path.join(dist, cssLink[1]), "utf8")).replace(/<\/style/gi, "<\\/style");
+
 const canonical = template.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
 if (!canonical || canonical.includes("%")) throw new Error("Canonical URL missing: set VITE_SITE_URL");
 const origin = canonical.replace(/\/$/, "");
@@ -29,7 +34,7 @@ function swap(html, re, replacement) {
 }
 
 function page(meta, url, body) {
-  let html = template;
+  let html = template.replace(cssLink[0], `<style>${css}</style>`);
   html = swap(html, /<title>[\s\S]*?<\/title>/, `<title>${attr(meta.title)}</title>`);
   html = swap(html, /<meta\s+name="description"\s+content="[^"]*"\s*\/>/, `<meta name="description" content="${attr(meta.description)}" />`);
   html = swap(html, /<meta\s+property="og:title"\s+content="[^"]*"\s*\/>/, `<meta property="og:title" content="${attr(meta.title)}" />`);

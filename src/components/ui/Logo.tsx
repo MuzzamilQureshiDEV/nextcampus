@@ -5,7 +5,7 @@
 type Props = { tone?: "dark" | "light"; className?: string };
 
 const palette = {
-  dark: { roof: "#0B2545", base: "#13315C", arrow: "#0E8C8C", uni: "#0B2545", rise: "#0E8C8C" },
+  dark: { roof: "#0B2545", base: "#13315C", arrow: "#0E8C8C", uni: "#0B2545", rise: "#0B7373" },
   light: { roof: "#FFFFFF", base: "#C9D6E8", arrow: "#3FD1C4", uni: "#FFFFFF", rise: "#3FD1C4" },
 };
 

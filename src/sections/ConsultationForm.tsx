@@ -562,7 +562,7 @@ export function ConsultationForm() {
         <button
           type="button"
           onClick={sendOnWhatsApp}
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-1 font-bold text-[#128C4B] underline-offset-4 hover:underline"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-1 font-bold text-[#0E7A40] underline-offset-4 hover:underline"
         >
           <WhatsAppIcon className="h-4 w-4" /> Send on WhatsApp
         </button>

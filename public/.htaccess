@@ -37,6 +37,8 @@ RewriteRule ^(.+)$ /$1/index.html [L]
   # If you set VITE_FORM_ENDPOINT to another service, add its origin to connect-src.
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://www.facebook.com; font-src 'self'; connect-src 'self' https://formsubmit.co https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.facebook.com https://connect.facebook.net; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co; upgrade-insecure-requests"
   Header unset X-Powered-By
+  # Instant navigation: Chrome/Edge prerender a page when a visitor hovers or presses on its link
+  Header set Speculation-Rules "\"/speculation-rules.json\""
 
   # Caching: pages always revalidate; hashed build files are cached for a year
   <FilesMatch "\.html$">
@@ -55,3 +57,6 @@ RewriteRule ^(.+)$ /$1/index.html [L]
 </IfModule>
 
 AddType application/manifest+json .webmanifest
+<Files "speculation-rules.json">
+  ForceType application/speculationrules+json
+</Files>

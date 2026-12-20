@@ -1,6 +1,10 @@
 import { ArrowRight, Check } from "lucide-react";
 import { stats } from "../data/stats";
-import { ConsultationForm } from "./ConsultationForm";
+import { lazy, Suspense } from "react";
+
+// The form (with its validation libraries) is its own chunk: the prerendered HTML shows it instantly,
+// and it becomes interactive a moment later without weighing down the main bundle.
+const ConsultationForm = lazy(() => import("./ConsultationForm").then((m) => ({ default: m.ConsultationForm })));
 
 const ticks = ["Expert consultation", "Offer letter support", "EMGS visa guidance"];
 
@@ -88,7 +92,9 @@ export function Hero() {
             aria-hidden="true"
             className="absolute -inset-3 -z-10 rounded-[2.25rem] bg-gradient-to-br from-teal-light/30 via-white/5 to-yellow/20 blur-xl"
           />
-          <ConsultationForm />
+          <Suspense fallback={<div className="min-h-[36rem] rounded-[1.75rem] bg-white" aria-hidden="true" />}>
+            <ConsultationForm />
+          </Suspense>
         </div>
       </div>
     </section>

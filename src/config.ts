@@ -10,7 +10,7 @@ export const site = {
   whatsappGreeting: "Hi Avenir Uni! I'd like a consultation about studying in Malaysia.",
   email: "info@aveniruni.com",
   /** Consultation-form submissions are emailed here (see src/lib/submit.ts). */
-  leadEmail: "info@websaura.com",
+  leadEmail: "admin@aveniruni.com",
   address: "Jalan Subang 1, Subang Jaya, 47600 Selangor, Malaysia",
   hours: [
     { days: "Mon – Thu", time: "9 AM – 7 PM" },
