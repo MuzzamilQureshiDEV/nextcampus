@@ -4,11 +4,11 @@
  */
 export const site = {
   name: "Avenir Uni",
-  url: import.meta.env.VITE_SITE_URL || "https://www.example.com",
+  url: import.meta.env.VITE_SITE_URL || "https://aveniruni.com",
   whatsappNumber: "601125642183",
   whatsappDisplay: "+60 11-2564 2183",
   whatsappGreeting: "Hi Avenir Uni! I'd like a consultation about studying in Malaysia.",
-  email: "info@avenieruni.com",
+  email: "info@aveniruni.com",
   /** Consultation-form submissions are emailed here (see src/lib/submit.ts). */
   leadEmail: "info@websaura.com",
   address: "Jalan Subang 1, Subang Jaya, 47600 Selangor, Malaysia",

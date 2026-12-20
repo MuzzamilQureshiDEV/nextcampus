@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# TODO: replace with your domain
-Sitemap: https://www.example.com/sitemap.xml
+Sitemap: https://aveniruni.com/sitemap.xml
