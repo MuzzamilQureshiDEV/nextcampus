@@ -156,4 +156,12 @@ export const universities: University[] = [
     feeRange: "approx. RM 15,000 – RM 30,000 per year",
     intakes: "January · March · August",
   },
+  {
+    id: "alfa",
+    name: "ALFA University College (AUC)",
+    city: "Petaling Jaya, Selangor",
+    popularPrograms: ["Graphic Design", "Animation & Multimedia", "Interior Design", "Business & IT"],
+    feeRange: "approx. RM 15,000 – RM 25,000 per year",
+    intakes: "January · April · July · September",
+  },
 ];

@@ -1,4 +1,4 @@
-import { ArrowRight, GraduationCap, MapPin } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import { AnimatePresence, LayoutGroup, m } from "motion/react";
 import { useCallback, useState } from "react";
 import { ExpandingCard } from "../components/ui/ExpandingCard";
@@ -7,12 +7,25 @@ import { Container, SectionHeading } from "../components/ui/SectionHeading";
 import { universities, type University } from "../data/universities";
 import { prefill } from "../lib/prefill";
 
+/** "ALFA University College (AUC)" -> "AUC"; otherwise the first letters of the main words. */
+const initials = (name: string) =>
+  name.match(/\(([A-Z]{2,5})\)/)?.[1] ??
+  name
+    .split(/\s+/)
+    .filter((w) => /^[A-Z]/.test(w))
+    .slice(0, 3)
+    .map((w) => w[0])
+    .join("");
+
 function UniLogo({ u }: { u: University }) {
   return u.logo ? (
     <img src={u.logo} alt="" width={64} height={64} loading="lazy" decoding="async" className="h-16 w-16 shrink-0 rounded-2xl object-cover" />
   ) : (
-    <span className="grid h-14 w-14 place-items-center rounded-2xl bg-navy/5 text-navy" aria-hidden="true">
-      <GraduationCap className="h-6 w-6" />
+    <span
+      className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-navy text-sm font-extrabold tracking-wide text-white"
+      aria-hidden="true"
+    >
+      {initials(u.name)}
     </span>
   );
 }
