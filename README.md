@@ -35,7 +35,7 @@ All text lives in `src/data/`, so you never need to touch components:
 
 ## Connecting the form
 
-**Default: email.** With `VITE_FORM_ENDPOINT` empty, every submission is emailed to `site.leadEmail` in `src/config.ts` (currently `info@websaura.com`) through [FormSubmit](https://formsubmit.co). The first submission sends an activation email to that address; click its link once and leads start arriving. Change `leadEmail` to send them elsewhere.
+**Default: email.** With `VITE_FORM_ENDPOINT` empty, the form POSTs to `/api/lead.php` (`public/api/lead.php`), which emails each lead to `admin@aveniruni.com` using the Hostinger server's mail. It checks the origin, validates and length-caps every field, and rate-limits each IP. Where PHP isn't available (Vercel preview, local dev) it falls back to [FormSubmit](https://formsubmit.co) to `site.leadEmail` in `src/config.ts`.
 
 **Custom endpoint.** If `VITE_FORM_ENDPOINT` is set, the form POSTs JSON there instead. Fields: `name, whatsapp, city, qualification, programLevel, intake, message, university, consentWhatsApp, page, submittedAt`.
 
