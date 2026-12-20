@@ -112,12 +112,24 @@ $body = '<!doctype html><html><body style="font-family:Arial,sans-serif;color:#0
     . '<p style="margin-top:16px"><a href="https://wa.me/' . $waDigits . '" style="color:#0b7373;font-weight:bold">Reply on WhatsApp</a></p>'
     . '</body></html>';
 
+$text = "New consultation request\n\n";
+foreach (FIELDS as $key => [$label]) {
+    if ($lead[$key] !== '') {
+        $text .= $label . ': ' . $lead[$key] . "\n";
+    }
+}
+$text .= 'Submitted: ' . $when . "\n\nReply on WhatsApp: https://wa.me/" . $waDigits . "\n";
+
 $subject = 'New consultation request: ' . $lead['name'];
 
 $config = is_file(__DIR__ . '/smtp-config.php') ? include __DIR__ . '/smtp-config.php' : null;
 if (is_array($config) && !empty($config['password'])) {
-    // Preferred: send through the mailbox over authenticated SMTP, so SPF and DKIM pass and the mail is delivered.
-    $error = smtp_send($config, MAIL_FROM, LEAD_TO, $subject, $body);
+    // Preferred: drop the lead straight into the inbox; if IMAP is unavailable, send it over SMTP.
+    $error = imap_deliver($config, MAIL_FROM, LEAD_TO, $subject, $text, $body);
+    if ($error !== null) {
+        error_log('[avenir-lead] ' . $error . ', trying SMTP');
+        $error = smtp_send($config, MAIL_FROM, LEAD_TO, $subject, $text, $body);
+    }
     if ($error !== null) {
         error_log('[avenir-lead] SMTP failed: ' . $error);
         respond(502, ['success' => false, 'message' => 'Could not send right now']);
@@ -143,7 +155,7 @@ function encode_header(string $text): string
 }
 
 /** Minimal SMTP client (implicit TLS, AUTH LOGIN). Returns null on success, or the error. */
-function smtp_send(array $cfg, string $from, string $to, string $subject, string $html): ?string
+function smtp_send(array $cfg, string $from, string $to, string $subject, string $text, string $html): ?string
 {
     $host = $cfg['host'] ?? 'smtp.hostinger.com';
     $port = (int) ($cfg['port'] ?? 465);
@@ -172,18 +184,7 @@ function smtp_send(array $cfg, string $from, string $to, string $subject, string
     };
 
     $domain = substr(strrchr($from, '@'), 1);
-    $message = implode("\r\n", [
-        'Date: ' . date('r'),
-        'From: ' . encode_header('Avenir Uni Website') . " <$from>",
-        "To: <$to>",
-        'Subject: ' . encode_header($subject),
-        'Message-ID: <' . bin2hex(random_bytes(12)) . "@$domain>",
-        'MIME-Version: 1.0',
-        'Content-Type: text/html; charset=UTF-8',
-        'Content-Transfer-Encoding: base64',
-        '',
-        rtrim(chunk_split(base64_encode($html), 76, "\r\n")),
-    ]);
+    $message = preg_replace('/^\./m', '..', build_message($from, $to, $subject, $text, $html));
 
     $steps = [
         [null, 220],
@@ -206,4 +207,79 @@ function smtp_send(array $cfg, string $from, string $to, string $subject, string
     fwrite($sock, "QUIT\r\n");
     fclose($sock);
     return null;
+}
+
+/** The lead as a standard multipart/alternative email (plain text + HTML, quoted-printable). */
+function build_message(string $from, string $to, string $subject, string $text, string $html): string
+{
+    $domain = substr(strrchr($from, '@'), 1);
+    $boundary = 'b' . bin2hex(random_bytes(12));
+    $qp = static fn (string $s): string => quoted_printable_encode(str_replace(["\r\n", "\n"], ["\n", "\r\n"], $s));
+    $message = implode("\r\n", [
+        'Date: ' . date('r'),
+        "From: Avenir Uni Website <$from>",
+        "To: <$to>",
+        "Reply-To: <$from>",
+        'Subject: ' . encode_header($subject),
+        'Message-ID: <' . bin2hex(random_bytes(12)) . "@$domain>",
+        'MIME-Version: 1.0',
+        "Content-Type: multipart/alternative; boundary=\"$boundary\"",
+        '',
+        "--$boundary",
+        'Content-Type: text/plain; charset=UTF-8',
+        'Content-Transfer-Encoding: quoted-printable',
+        '',
+        $qp($text),
+        "--$boundary",
+        'Content-Type: text/html; charset=UTF-8',
+        'Content-Transfer-Encoding: quoted-printable',
+        '',
+        $qp($html),
+        "--$boundary--",
+    ]);
+    return $message;
+}
+
+/**
+ * Puts the lead straight into the mailbox's INBOX (IMAP APPEND, logged in as the mailbox owner).
+ * Mail sent from the shared web server's IP gets junked by the spam filter; this skips it. Returns null or the error.
+ */
+function imap_deliver(array $cfg, string $from, string $to, string $subject, string $text, string $html): ?string
+{
+    $host = $cfg['imap_host'] ?? 'imap.hostinger.com';
+    $sock = @stream_socket_client("ssl://$host:993", $errno, $errstr, 15);
+    if (!$sock) {
+        return "imap connect: $errstr ($errno)";
+    }
+    stream_set_timeout($sock, 15);
+    $tagged = static function (string $tag) use ($sock): string {
+        $out = '';
+        while (($line = fgets($sock, 2048)) !== false) {
+            $out .= $line;
+            if (strncmp($line, "$tag ", strlen($tag) + 1) === 0) {
+                break;
+            }
+        }
+        return $out;
+    };
+    $quote = static fn (string $s): string => '"' . addcslashes($s, '"\\') . '"';
+
+    fgets($sock, 2048); // greeting
+    fwrite($sock, 'a1 LOGIN ' . $quote($cfg['username']) . ' ' . $quote($cfg['password']) . "\r\n");
+    if (!preg_match('/^a1 OK/m', $tagged('a1'))) {
+        fclose($sock);
+        return 'imap login failed';
+    }
+    $message = build_message($from, $to, $subject, $text, $html) . "\r\n";
+    fwrite($sock, 'a2 APPEND INBOX {' . strlen($message) . "}\r\n");
+    $cont = fgets($sock, 2048);
+    if ($cont === false || $cont[0] !== '+') {
+        fclose($sock);
+        return 'imap append refused: ' . trim((string) $cont);
+    }
+    fwrite($sock, $message . "\r\n");
+    $ok = preg_match('/^a2 OK/m', $tagged('a2'));
+    fwrite($sock, "a3 LOGOUT\r\n");
+    fclose($sock);
+    return $ok ? null : 'imap append failed';
 }
